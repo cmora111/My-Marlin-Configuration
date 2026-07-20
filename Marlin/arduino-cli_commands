@@ -1,0 +1,32 @@
+Install Libraries
+
+    arduino-cli lib install U8glib-HAL
+    arduino-cli lib install U8g2
+
+Install Arduino Mega support
+
+    arduino-cli core update-index
+    arduino-cli core install arduino:avr
+
+Verify the board is detected
+
+    arduino-cli board list
+
+Compile Marlin
+
+	#arduino-cli compile --fqbn arduino:avr:mega Marlin
+
+	arduino-cli compile --fqbn arduino:avr:mega:cpu=atmega2560 Marlin
+
+Upload firmware
+
+	arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:mega Marlin
+
+If upload permission fails on linux
+
+	sudo usermod -aG dialout $USER
+
+USE THESE COMMANDS:
+
+arduino-cli compile   --fqbn arduino:avr:mega:cpu=atmega2560   Marlin/Marlin
+arduino-cli upload   --fqbn arduino:avr:mega:cpu=atmega2560   -p /dev/ttyUSB0   Marlin/Marlin
